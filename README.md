@@ -1,9 +1,38 @@
-# Sanity Clean Content Studio
+# Portfolio Studio
 
-Congratulations, you have now installed the Sanity Content Studio, an open-source real-time content editing environment connected to the Sanity backend.
+The Sanity Studio for the color grading portfolio. The website itself is in
+[my-portfolio](https://github.com/emmackermann/my-portfolio).
 
-Now you can do the following things:
+## Editing the website
 
-- [Read “getting started” in the docs](https://www.sanity.io/docs/introduction/getting-started?utm_source=readme)
-- [Join the Sanity community](https://www.sanity.io/community/join?utm_source=readme)
-- [Extend and build plugins](https://www.sanity.io/docs/content-studio/extending?utm_source=readme)
+Sign in at **https://portfolio-0l8ma75p.sanity.studio**, change something and
+click **Publish**.
+
+| Section       | What it controls                                                    |
+| ------------- | ------------------------------------------------------------------- |
+| Projects      | Portfolio entries, their stills and the ungraded "before" frame     |
+| Categories    | The filters on the portfolio page                                   |
+| CV            | The CV on the About page                                            |
+| Site settings | Name, contact details, social links and the intro on the home page  |
+
+Projects with a lower **Order** number come first. The first six also appear on
+the home page.
+
+Changes can take up to about 15 minutes to show on the website. If a page still
+looks old after that, reload it once more.
+
+## Development
+
+Needs Node 22.21 or newer. Clone this repository next to `my-portfolio`, because
+type generation reads the website's queries and writes to
+`../my-portfolio/src/sanity/types.ts`.
+
+```sh
+npm install
+npm run dev      # http://localhost:3333
+npm run typegen  # after changing the schema or the website's queries
+npm run deploy   # publish the Studio and its schema
+```
+
+Content types are in `schemaTypes/documents`, and the menu is in `structure.ts`.
+Editing content never needs a deploy; changing content types does.
