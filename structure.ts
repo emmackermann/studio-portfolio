@@ -1,6 +1,11 @@
 import {CaseIcon} from '@sanity/icons/Case'
 import {CogIcon} from '@sanity/icons/Cog'
-import type {StructureResolver} from 'sanity/structure'
+import {EnvelopeIcon} from '@sanity/icons/Envelope'
+import {HomeIcon} from '@sanity/icons/Home'
+import {UserIcon} from '@sanity/icons/User'
+import {WrenchIcon} from '@sanity/icons/Wrench'
+import type {ComponentType} from 'react'
+import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -19,15 +24,20 @@ export const structure: StructureResolver = (S) =>
         ),
       S.documentTypeListItem('category').title('Categories'),
       S.divider(),
-      // There is only ever one of each of these, so open them directly.
-      S.listItem()
-        .title('CV')
-        .id('cv')
-        .icon(CaseIcon)
-        .child(S.document().schemaType('cv').documentId('cv')),
-      S.listItem()
-        .title('Site settings')
-        .id('siteSettings')
-        .icon(CogIcon)
-        .child(S.document().schemaType('siteSettings').documentId('siteSettings')),
+      singleton(S, 'homePage', 'Home page', HomeIcon),
+      singleton(S, 'aboutPage', 'About page', UserIcon),
+      singleton(S, 'cv', 'CV', CaseIcon),
+      singleton(S, 'servicesPage', 'Services page', WrenchIcon),
+      singleton(S, 'contactPage', 'Contact page', EnvelopeIcon),
+      S.divider(),
+      singleton(S, 'siteSettings', 'Site settings', CogIcon),
     ])
+
+/** Opens the one document of its type directly, instead of a list. */
+function singleton(S: StructureBuilder, type: string, title: string, icon: ComponentType) {
+  return S.listItem()
+    .title(title)
+    .id(type)
+    .icon(icon)
+    .child(S.document().schemaType(type).documentId(type).title(title))
+}

@@ -5,7 +5,14 @@ import {schemaTypes} from './schemaTypes'
 import {structure} from './structure'
 
 // Documents that exist exactly once: no creating, duplicating or deleting.
-const singletonTypes = new Set(['cv', 'siteSettings'])
+const singletonTypes = new Set([
+  'homePage',
+  'aboutPage',
+  'cv',
+  'servicesPage',
+  'contactPage',
+  'siteSettings',
+])
 const singletonActions = new Set(['publish', 'discardChanges', 'restore'])
 
 export default defineConfig({
